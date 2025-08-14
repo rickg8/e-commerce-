@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ALL THE THINGS</title>
+<style>
+:root{
+  --green:#2ecc71; --green-700:#1f8e50; --bg:#f5f6f8; --card:#ffffff; --text:#1f2937; --muted:#6b7280; --shadow:0 10px 25px rgba(0,0,0,.08); --radius:16px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,'Helvetica Neue',Arial,'Noto Sans',sans-serif;background:var(--bg);color:var(--text)}
+a{color:inherit;text-decoration:none}
+header{position:sticky;top:0;z-index:10;background:var(--card);box-shadow:var(--shadow)}
+.nav{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:14px 20px}
+.brand{display:flex;gap:10px;align-items:center;font-weight:800}
+.brand .dot{width:10px;height:10px;border-radius:999px;background:var(--green)}
+.menu{display:flex;gap:16px;flex-wrap:wrap}
+.menu a{padding:8px 12px;border-radius:10px;font-weight:600}
+.menu a:hover{background:#f1f5f9}
+.hero{position:relative;overflow:hidden;background:#0f172a;color:#fff}
+.hero-inner{max-width:1200px;margin:0 auto;padding:80px 20px;display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center}
+.hero h1{font-size:clamp(28px,4vw,44px);margin:0 0 10px}
+.hero p{color:#e5e7eb;margin:0 0 20px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{border:none;border-radius:12px;padding:12px 18px;font-weight:700;cursor:pointer}
+.btn-primary{background:var(--green);color:#fff}
+.btn-primary:hover{background:var(--green-700)}
+.btn-ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.25)}
+.btn-ghost:hover{border-color:#fff}
+.hero-img{border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}
+.hero-img img{width:100%;height:100%;object-fit:cover;display:block}
+section{max-width:1200px;margin:0 auto;padding:40px 20px}
+section h2{font-size:clamp(22px,3.2vw,30px);margin:0 0 6px}
+.subtitle{color:var(--muted);margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;transition:transform .3s}
+.card:hover{transform:translateY(-4px)}
+.thumb{aspect-ratio:4/3;overflow:hidden;background:#e5e7eb}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
+.card:hover .thumb img{transform:scale(1.06)}
+.info{padding:14px}
+.title{font-weight:700;margin:0 0 4px}
+.price{color:var(--green);font-weight:800;margin:4px 0 10px}
+.actions{margin-top:auto;padding:0 14px 14px}
+.buy{width:100%;background:var(--green);color:#fff;border:none;border-radius:10px;padding:10px 12px;font-weight:700;cursor:pointer}
+.buy:hover{background:var(--green-700)}
+footer{padding:26px 20px;text-align:center;color:var(--muted)}
+.product-page{max-width:800px;margin:40px auto;display:none}
+.product-page img{width:100%;border-radius:16px;margin-bottom:20px}
+.product-page h1{margin-bottom:10px}
+.product-page .price{color:var(--green);font-weight:800;font-size:1.4em;margin-bottom:20px}
+.product-page .btn{background:var(--green);color:#fff;padding:12px 18px;border:none;border-radius:12px;font-weight:700;cursor:pointer}
+.product-page .btn:hover{background:var(--green-700)}
+@media (max-width:900px){.hero-inner{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="brand"><span class="dot"></span> ALL THE THINGS</div>
+    <nav class="menu">
+      <a href="#eletronicos">Eletrônicos</a>
+      <a href="#roupas">Roupas</a>
+      <a href="#acessorios">Acessórios</a>
+      <a href="#casa">Casa & Jardim</a>
+    </nav>
+  </div>
+</header>
+
+<div id="main-page">
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <h1>Ofertas incríveis, entrega rápida.</h1>
+      <p>Descubra os destaques do dia em eletrônicos, moda, acessórios e Casa & Jardim. Tudo em um só lugar.</p>
+      <div class="cta">
+        <button class="btn btn-primary" onclick="document.querySelector('#eletronicos').scrollIntoView({behavior:'smooth'})">Ver Eletrônicos</button>
+        <a class="btn btn-ghost" href="#casa">Ir para Casa & Jardim</a>
+      </div>
+    </div>
+    <div class="hero-img">
+      <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=1600&auto=format&fit=crop" alt="Hero e-commerce">
+    </div>
+  </div>
+</section>
+
+<section id="eletronicos">
+  <h2>Eletrônicos</h2>
+  <p class="subtitle">Celulares, notebooks, áudio e muito mais.</p>
+  <div id="grid-eletronicos" class="grid"></div>
+</section>
+
+<section id="roupas">
+  <h2>Roupas</h2>
+  <p class="subtitle">Básicos confortáveis e tendências.</p>
+  <div id="grid-roupas" class="grid"></div>
+</section>
+
+<section id="acessorios">
+  <h2>Acessórios</h2>
+  <p class="subtitle">Relógios, óculos, bolsas e utilidades.</p>
+  <div id="grid-acessorios" class="grid"></div>
+</section>
+
+<section id="casa">
+  <h2>Casa & Jardim</h2>
+  <p class="subtitle">Funcionalidade e estilo para seu lar.</p>
+  <div id="grid-casa" class="grid"></div>
+</section>
+
+<footer>© 2025 ALL THE THINGS — Página inicial</footer>
+</div>
+
+<!-- Página de produto -->
+<div id="product-page" class="product-page">
+  <h1 id="product-name"></h1>
+  <img id="product-image" src="" alt="">
+  <div class="price" id="product-price"></div>
+  <button class="btn" onclick="alert('Produto adicionado ao carrinho!')">Comprar</button>
+</div>
+
+<script>
+const PRODUCTS = [
+  { id:'celular1', name:'Smartphone X', category:'eletronicos', price:2500, images:['https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400'] },
+  { id:'notebook1', name:'Notebook Pro', category:'eletronicos', price:4800, images:['https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=400'] },
+  { id:'camisa1', name:'Camisa Casual', category:'roupas', price:120, images:['https://images.unsplash.com/photo-1588361866535-7dc18a0f8f3b?w=400'] },
+  { id:'oculos1', name:'Óculos de Sol', category:'acessorios', price:220, images:['https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?w=400'] },
+  { id:'almofada1', name:'Almofada Decorativa', category:'casa', price:80, images:['https://unsplash.com/pt-br/fotografias/tres-travesseiros-e-um-cobertor-de-franjas-brancas-colocado-em-cima-do-sofa-cinza-SQuY313aZyA'] }
+];
+
+const BRL = n=> n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+
+function card(p){
+  return `<article class="card">
+    <div class="thumb"><img src="${p.images[0]}" alt="${p.name}"></div>
+    <div class="info">
+      <h3 class="title">${p.name}</h3>
+      <div class="price">${BRL(p.price)}</div>
+    </div>
+    <div class="actions">
+      <button class="buy" onclick="location.href='?id=${encodeURIComponent(p.id)}'">Comprar</button>
+    </div>
+  </article>`;
+}
+
+function render(){
+  const cats = {
+    eletronicos: document.getElementById('grid-eletronicos'),
+    roupas: document.getElementById('grid-roupas'),
+    acessorios: document.getElementById('grid-acessorios'),
+    casa: document.getElementById('grid-casa')
+  };
+  Object.values(cats).forEach(el => el.innerHTML = '');
+  PRODUCTS.forEach(p => {
+    const el = cats[p.category];
+    if(el){ el.insertAdjacentHTML('beforeend', card(p)); }
+  });
+}
+
+function showProductPage(id){
+  const product = PRODUCTS.find(p=>p.id===id);
+  if(!product) return;
+  document.getElementById('main-page').style.display='none';
+  const pp = document.getElementById('product-page');
+  pp.style.display='block';
+  document.getElementById('product-name').textContent=product.name;
+  document.getElementById('product-image').src=product.images[0];
+  document.getElementById('product-price').textContent=BRL(product.price);
+}
+
+const urlParams = new URLSearchParams(window.location.search);
+const id = urlParams.get('id');
+if(id){ showProductPage(id); } else { render(); }
+</script>
+
+</body>
+</html>
